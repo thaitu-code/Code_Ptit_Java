@@ -1,47 +1,85 @@
-package ThucHanh1.bai1;
+import java.util.Scanner;
 
-import java.util.*;
+class TaiLieu {
+    protected String ma;
+    protected String tenNXB;
+    protected int soBanPH;
+    protected static int sMa = 0;
 
-class MyFunction {
-    public int f1(String st) {
-        int dem = 0;
-        for (int i = 0; i < st.length(); i++) {
-            char c = st.charAt(i);
-            if (!Character.isLetterOrDigit(c) && !Character.isWhitespace(c)) {
-                dem++;
-            }
-        }
-        return dem;
+    public TaiLieu() {
+        ma = "";
+        tenNXB = "";
+        soBanPH = 0;
     }
 
-    public void f2(String st) {
-        Map<String, Integer> map = new LinkedHashMap<>();
-        String[] words = st.trim().toLowerCase().split("\\s+");
+    protected String layChuCaiDau(String s) {
+        StringBuilder sb = new StringBuilder();
+        String[] words = s.trim().split("\\s+");
         for (String w : words) {
-            if (w.isEmpty()) {
-                continue;
+            if (!w.isEmpty()) {
+                sb.append(Character.toUpperCase(w.charAt(0)));
             }
-            map.put(w, map.getOrDefault(w, 0) + 1);
         }
-        List<Map.Entry<String, Integer>> list = new ArrayList<>(map.entrySet());
-        Collections.sort(list, new Comparator<Map.Entry<String, Integer>>() {
-            public int compare(Map.Entry<String, Integer> x, Map.Entry<String, Integer> y) {
-                return y.getValue() - x.getValue();
-            }
-        });
-        for (Map.Entry<String, Integer> e : list) {
-            System.out.println(e.getKey() + ":" + e.getValue());
-        }
+        return sb.toString();
+    }
+}
+
+class Sach extends TaiLieu {
+    private String tenTacGia;
+    private int soTrang;
+
+    public Sach() {
+        super();
+        tenTacGia = "";
+        soTrang = 0;
+    }
+
+    public void nhap(Scanner in) {
+        sMa++;
+        tenTacGia = in.nextLine().trim();
+        soTrang = Integer.parseInt(in.nextLine().trim());
+        tenNXB = in.nextLine().trim();
+        soBanPH = Integer.parseInt(in.nextLine().trim());
+        ma = layChuCaiDau(tenTacGia) + String.format("%03d", sMa);
+    }
+
+    public String toString() {
+        return ma + " " + tenTacGia + " " + soTrang + " " + tenNXB + " " + soBanPH;
+    }
+}
+
+class Truyen extends TaiLieu {
+    private String tenTruyen;
+    private String theLoai;
+
+    public Truyen() {
+        super();
+        tenTruyen = "";
+        theLoai = "";
+    }
+
+    public void nhap(Scanner in) {
+        sMa++;
+        tenTruyen = in.nextLine().trim();
+        theLoai = in.nextLine().trim();
+        tenNXB = in.nextLine().trim();
+        soBanPH = Integer.parseInt(in.nextLine().trim());
+        ma = layChuCaiDau(theLoai) + String.format("%03d", sMa);
+    }
+
+    public String toString() {
+        return ma + " " + tenTruyen + " " + theLoai + " " + tenNXB + " " + soBanPH;
     }
 }
 
 public class Main {
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        String s1 = sc.nextLine();
-        String s2 = sc.nextLine();
-        MyFunction mf = new MyFunction();
-        System.out.println(mf.f1(s1));
-        mf.f2(s2);
+        Scanner in = new Scanner(System.in);
+        TaiLieu tl = new Sach();
+        ((Sach) tl).nhap(in);
+        System.out.println(tl);
+        tl = new Truyen();
+        ((Truyen) tl).nhap(in);
+        System.out.println(tl);
     }
 }
