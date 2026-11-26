@@ -3,7 +3,7 @@ import java.util.Scanner;
 
 
 public class J04001 {
-    class Point{
+    static class Point{
         private double a;
         private double b;
 
